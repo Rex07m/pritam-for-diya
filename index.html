@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff9f3">
+  <meta name="description" content="A little birthday world made with love for Diya.">
+  <title>For Diya, always ✿</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #fff9f3;
+      --ink: #252222;
+      --muted: #756c69;
+      --rose: #e96172;
+      --rose-dark: #bd4359;
+      --rose-soft: #ffe2df;
+      --blue: #a9d6d8;
+      --blue-deep: #24566a;
+      --butter: #ffdf88;
+      --line: rgba(61, 48, 43, .12);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", "Segoe UI", sans-serif;
+      --shadow: 0 22px 70px rgba(91, 59, 52, .11);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); line-height: 1.55; overflow-x: hidden; }
+    button, a { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; }
+    .page-shell { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
+    .topbar { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; font-weight: 700; letter-spacing: -.03em; }
+    .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; background: var(--rose); color: white; border-radius: 12px 12px 12px 4px; transform: rotate(-8deg); font-size: 18px; }
+    .nav-links { display: flex; align-items: center; gap: clamp(16px, 3vw, 34px); color: var(--muted); font-size: 13px; font-weight: 600; }
+    .nav-links a { text-decoration: none; transition: color .2s; }
+    .nav-links a:hover { color: var(--rose-dark); }
+    .nav-pill { border: 1px solid var(--line); border-radius: 999px; padding: 9px 14px; color: var(--rose-dark) !important; background: rgba(255,255,255,.48); }
+    .music-nav-btn { border: 1px solid #f1c8c1; border-radius: 999px; padding: 9px 13px; background: #fff0eb; color: var(--rose-dark); font-size: 11px; font-weight: 700; cursor: pointer; }
+    .music-nav-btn:hover { background: var(--rose-soft); }
+
+    .hero { min-height: 650px; display: grid; grid-template-columns: 1.03fr .97fr; align-items: center; gap: clamp(30px, 7vw, 92px); padding: 40px 0 88px; position: relative; }
+    .hero-copy { position: relative; z-index: 1; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--rose-dark); text-transform: uppercase; letter-spacing: .14em; font-size: 10px; font-weight: 700; }
+    .eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+    h1, h2, h3, p { margin-top: 0; }
+    .hero h1 { font: 700 clamp(62px, 8.2vw, 108px)/.99 var(--serif); letter-spacing: -.065em; margin: 22px 0 22px; }
+    .hero h1 span { color: var(--rose); font-style: italic; display: inline-block; }
+    .hero-lede { max-width: 460px; color: var(--muted); font-size: clamp(15px, 1.5vw, 17px); line-height: 1.85; margin-bottom: 28px; }
+    .button-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 0; text-decoration: none; cursor: pointer; border-radius: 999px; padding: 14px 19px; font-weight: 700; font-size: 13px; transition: transform .2s, box-shadow .2s, background .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--rose); color: white; box-shadow: 0 10px 24px rgba(214, 83, 103, .22); }
+    .btn-primary:hover { background: var(--rose-dark); box-shadow: 0 14px 30px rgba(214, 83, 103, .25); }
+    .btn-quiet { border: 1px solid var(--line); background: rgba(255,255,255,.55); }
+    .btn-quiet:hover { background: white; }
+    .micro-note { color: #8b7d78; font-size: 11px; margin-top: 23px; }
+    .hero-art { position: relative; max-width: 480px; width: 100%; justify-self: end; }
+    .hero-blob { position: absolute; inset: 6% 1% -2% 3%; background: #f6c7c0; border-radius: 47% 53% 54% 46% / 48% 42% 58% 52%; transform: rotate(8deg); }
+    .hero-photo-wrap { position: relative; width: 89%; margin-left: 6%; padding: 12px 12px 42px; background: #fff; box-shadow: 5px 18px 55px rgba(66, 36, 32, .19); transform: rotate(3deg); }
+    .hero-photo-wrap img { width: 100%; height: 485px; display: block; object-fit: cover; object-position: 50% 42%; }
+    .photo-caption { position: absolute; bottom: 11px; left: 14px; color: #514946; font: italic 15px var(--serif); }
+    .float-sticker { position: absolute; display: grid; place-items: center; z-index: 2; border-radius: 50%; box-shadow: 0 10px 25px rgba(52, 38, 35, .12); }
+    .sticker-heart { width: 68px; height: 68px; right: -1%; top: 10%; color: white; background: var(--rose); font-size: 31px; transform: rotate(12deg); }
+    .sticker-spark { width: 58px; height: 58px; left: -4%; bottom: 8%; color: #6b5317; background: var(--butter); font-size: 27px; }
+    .tiny-label { position: absolute; right: -7%; bottom: 18%; color: var(--blue-deep); background: #dff0ee; border-radius: 13px; padding: 9px 13px; font-size: 11px; font-weight: 700; transform: rotate(-5deg); box-shadow: 0 8px 20px rgba(35, 71, 78, .1); }
+    .hero-doodle { position: absolute; z-index: -1; color: #eda6a6; font-size: 28px; }
+    .hero-doodle.one { top: 7%; left: 0; transform: rotate(-17deg); }
+    .hero-doodle.two { right: -4%; top: 47%; color: #eabb4e; }
+
+    .countdown-band { margin-top: -7px; position: relative; z-index: 2; }
+    .countdown-card { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 25px; background: var(--blue-deep); color: white; border-radius: 22px; padding: 25px clamp(22px, 5vw, 54px); box-shadow: 0 16px 38px rgba(39, 83, 98, .15); }
+    .countdown-copy .eyebrow { color: #c0e9e5; }
+    .countdown-copy h2 { font: 600 22px var(--serif); margin: 8px 0 0; }
+    .timer { display: flex; align-items: center; gap: clamp(10px, 2.8vw, 30px); }
+    .time-unit { min-width: 42px; text-align: center; }
+    .time-number { display: block; font-size: clamp(22px, 3vw, 34px); font-weight: 700; letter-spacing: -.04em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .time-label { display: block; margin-top: 4px; color: #c4e0e0; text-transform: uppercase; letter-spacing: .12em; font-size: 8px; }
+    .time-colon { margin-top: -12px; color: #80b6bd; }
+
+    section { scroll-margin-top: 35px; }
+    .section { padding: 112px 0; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 25px; margin-bottom: 42px; }
+    .section-heading h2 { font: 600 clamp(35px, 5vw, 56px)/1.08 var(--serif); letter-spacing: -.045em; margin: 12px 0 0; }
+    .section-heading h2 em { color: var(--rose); }
+    .section-heading p { max-width: 330px; color: var(--muted); font-size: 13px; margin-bottom: 4px; }
+    .note-layout { display: grid; grid-template-columns: .7fr 1.3fr; gap: 25px; align-items: stretch; }
+    .quote-card { padding: 34px; border-radius: 20px; background: #f8dfd4; min-height: 240px; display: flex; flex-direction: column; justify-content: space-between; }
+    .quote-mark { color: var(--rose); font: 700 53px/.6 var(--serif); }
+    .quote-text { font: italic 22px/1.5 var(--serif); margin: 20px 0; }
+    .quote-by { color: #8d5d58; font-size: 10px; text-transform: uppercase; letter-spacing: .15em; font-weight: 700; }
+    .letter-card { border: 1px solid var(--line); border-radius: 20px; background: rgba(255,255,255,.7); padding: clamp(26px, 4vw, 45px); position: relative; overflow: hidden; }
+    .letter-card::after { content: "✿"; position: absolute; right: 25px; top: 12px; color: #f4c9c5; font-size: 73px; transform: rotate(14deg); }
+    .letter-card .eyebrow { position: relative; z-index: 1; }
+    .letter-card h3 { font: 600 29px var(--serif); margin: 15px 0; position: relative; z-index: 1; }
+    .letter-card p { max-width: 600px; color: var(--muted); font-size: 14px; line-height: 1.85; margin-bottom: 0; position: relative; z-index: 1; }
+    .letter-more { max-height: 0; opacity: 0; overflow: hidden; transition: max-height .8s ease, opacity .5s ease, margin .5s ease; }
+    .letter-more.open { max-height: 260px; opacity: 1; margin-top: 18px; }
+    .signature { color: var(--rose-dark) !important; font: italic 20px var(--serif); margin-top: 17px !important; }
+    .text-button { display: inline-flex; padding: 0; margin-top: 20px; border: 0; border-bottom: 1px solid currentColor; background: transparent; color: var(--rose-dark); cursor: pointer; font-size: 12px; font-weight: 700; position: relative; z-index: 2; }
+
+    .memories { background: #f4e9df; position: relative; }
+    .memories::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(167, 125, 99, .11) .65px, transparent .65px); background-size: 11px 11px; opacity: .4; pointer-events: none; }
+    .memories .page-shell { position: relative; }
+    .photo-grid { display: grid; grid-template-columns: 1.1fr .9fr .9fr; grid-template-rows: 200px 200px; gap: 17px; align-items: stretch; }
+    .memory-photo { position: relative; overflow: hidden; border: 7px solid white; box-shadow: 0 12px 30px rgba(74, 49, 37, .11); margin: 0; }
+    .memory-photo:first-child { grid-row: span 2; transform: rotate(-2deg); }
+    .memory-photo:nth-child(2) { transform: rotate(1.5deg); }
+    .memory-photo:nth-child(3) { transform: rotate(-1deg); }
+    .memory-photo:nth-child(4) { transform: rotate(2deg); }
+    .memory-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .memory-photo:hover img { transform: scale(1.06); }
+    .memory-photo:first-child img { object-position: 50% 42%; }
+    .memory-photo:nth-child(2) img { object-position: 50% 62%; }
+    .memory-photo:nth-child(3) img { object-position: 56% 50%; }
+    .memory-photo:nth-child(4) img { object-position: center 55%; }
+    .memory-photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 27px 13px 11px; color: white; background: linear-gradient(transparent, rgba(0,0,0,.52)); font: italic 14px var(--serif); }
+    .memory-footer { display: flex; justify-content: center; margin-top: 38px; color: #7f7067; font-size: 12px; }
+
+    .games-section { padding-bottom: 115px; }
+    .game-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 22px; align-items: stretch; }
+    .game-card { border: 1px solid var(--line); background: white; border-radius: 22px; padding: clamp(21px, 3.2vw, 34px); box-shadow: 0 15px 40px rgba(85, 63, 57, .045); }
+    .game-title-row { display: flex; justify-content: space-between; align-items: start; gap: 14px; }
+    .game-kicker { color: var(--rose-dark); text-transform: uppercase; letter-spacing: .13em; font-size: 9px; font-weight: 700; }
+    .game-card h3 { font: 600 25px var(--serif); margin: 7px 0; }
+    .game-card .game-desc { color: var(--muted); font-size: 12px; margin-bottom: 22px; }
+    .score-chip { flex: 0 0 auto; color: var(--blue-deep); background: #e6f2f0; border-radius: 999px; padding: 7px 11px; font-size: 10px; font-weight: 700; }
+    .memory-board { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+    .memory-tile { aspect-ratio: 1.15; min-height: 48px; border: 1px solid #f3d2cf; border-radius: 11px; background: #fff5f1; color: var(--rose); cursor: pointer; font-size: 22px; transition: background .2s, transform .2s; }
+    .memory-tile:hover:not(:disabled) { transform: translateY(-2px); background: #ffe7e0; }
+    .memory-tile.revealed { animation: card-pop .22s ease-out; }
+    .memory-tile.revealed, .memory-tile.matched { background: #e7f1ee; border-color: #c9e0db; color: var(--blue-deep); }
+    .memory-tile.matched { cursor: default; }
+    @keyframes card-pop { 50% { transform: scale(1.1) rotate(-3deg); } }
+    .game-status { min-height: 20px; margin: 13px 0 0; color: var(--blue-deep); font-size: 11px; font-weight: 600; }
+    .small-action { border: 0; padding: 0; background: transparent; color: var(--rose-dark); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-size: 11px; font-weight: 700; }
+    .shuffle-row { display: flex; justify-content: flex-end; margin-top: 10px; }
+    .date-card { color: white; background: var(--rose-dark); overflow: hidden; position: relative; display: flex; flex-direction: column; }
+    .date-card::after { content: "✦"; position: absolute; right: 8px; top: 52px; font-size: 130px; color: rgba(255,255,255,.08); }
+    .date-card .game-kicker { color: #ffd7ce; }
+    .date-card .game-desc { color: #ffdbd5; }
+    .date-display { display: grid; place-items: center; text-align: center; flex: 1; min-height: 120px; padding: 15px; border: 1px solid rgba(255,255,255,.25); border-radius: 15px; background: rgba(255,255,255,.09); position: relative; z-index: 1; }
+    .date-display span { font: italic 21px/1.4 var(--serif); }
+    .date-card .btn { position: relative; z-index: 1; margin-top: 14px; color: var(--rose-dark); background: white; align-self: flex-start; }
+    .quiz-card { margin-top: 22px; background: #eff5f1; }
+    .quiz-card .game-kicker { color: #477260; }
+    .quiz-question { font: italic 20px/1.4 var(--serif); margin: 17px 0 18px; }
+    .quiz-turn { color: #477260; font-size: 11px; font-weight: 700; margin: 0 0 12px; }
+    .quiz-answers { display: flex; flex-wrap: wrap; gap: 9px; }
+    .answer-btn { border: 1px solid #cfe1d8; color: #315d4e; background: white; border-radius: 999px; padding: 9px 16px; cursor: pointer; font-size: 11px; font-weight: 700; transition: .2s; }
+    .answer-btn:hover { background: #dceee5; transform: translateY(-1px); }
+    .answer-btn.chosen { border-color: #e96172; color: #a93850; background: #ffe4df; box-shadow: 0 5px 15px rgba(195,72,88,.12); }
+    .answer-btn:disabled { opacity: .62; cursor: default; }
+    .quiz-response { min-height: 20px; margin: 13px 0 0; color: #477260; font-size: 11px; }
+
+    .adventure-section { background: #eaf1e8; padding: 95px 0; overflow: hidden; }
+    .adventure-shell { overflow: hidden; border-radius: 25px; color: white; background: linear-gradient(135deg, #244c4d, #173d43 60%, #2c5260); box-shadow: 0 20px 54px rgba(28,73,68,.18); }
+    .adventure-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; padding: clamp(25px, 4vw, 42px) clamp(22px, 4vw, 44px) 23px; }
+    .adventure-head .eyebrow { color: #a9dfcf; }
+    .adventure-head h2 { font: 600 clamp(31px, 4.5vw, 48px)/1.08 var(--serif); letter-spacing: -.04em; margin: 10px 0 0; }
+    .adventure-head h2 em { color: #ffcf7a; }
+    .adventure-head p { max-width: 300px; margin: 0 0 2px; color: #c8ded7; font-size: 12px; }
+    .adventure-stage { position: relative; margin: 0 clamp(10px, 2vw, 20px); overflow: hidden; border: 1px solid rgba(255,255,255,.3); border-radius: 17px; background: #8dc6d1; box-shadow: inset 0 0 0 5px rgba(255,255,255,.07); }
+    #loveTrailCanvas { display: block; width: 100%; aspect-ratio: 900 / 500; max-height: 540px; touch-action: pan-y; }
+    .trail-hud { position: absolute; top: 15px; left: 15px; right: 15px; display: flex; justify-content: space-between; align-items: start; gap: 12px; pointer-events: none; }
+    .trail-chip { color: #fff; background: rgba(23,54,57,.72); border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 9px 13px; font-size: 11px; font-weight: 700; backdrop-filter: blur(7px); }
+    .trail-overlay { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; text-align: center; background: linear-gradient(rgba(18,48,48,.15), rgba(18,48,48,.63)); }
+    .trail-overlay.hidden { display: none; }
+    .trail-intro { max-width: 440px; padding: clamp(20px, 4vw, 32px); border: 1px solid rgba(255,255,255,.4); border-radius: 19px; background: rgba(23,54,57,.76); backdrop-filter: blur(10px); box-shadow: 0 16px 50px rgba(0,0,0,.16); }
+    .trail-intro .trail-kicker { color: #ffe09a; text-transform: uppercase; letter-spacing: .14em; font-size: 9px; font-weight: 700; }
+    .trail-intro h3 { font: 600 clamp(25px, 4vw, 36px)/1.12 var(--serif); margin: 10px 0; }
+    .trail-intro p { color: #e0eee7; font-size: 12px; margin: 0 0 17px; }
+    .trail-intro .btn { background: #ffda8d; color: #4f3d2b; }
+    .trail-controls { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 16px clamp(15px, 3vw, 30px) 21px; }
+    .trail-hint { color: #c0d8d0; font-size: 11px; }
+    .trail-arrows { display: flex; gap: 9px; }
+    .trail-arrow { display: grid; place-items: center; width: 45px; height: 40px; border: 1px solid rgba(255,255,255,.28); border-radius: 12px; color: white; background: rgba(255,255,255,.1); font-size: 19px; cursor: pointer; touch-action: manipulation; }
+    .trail-arrow:hover { background: rgba(255,255,255,.2); }
+
+    .song-section { padding: 0 0 115px; }
+    .song-panel { overflow: hidden; position: relative; background: #f7d8cd; border-radius: 25px; display: grid; grid-template-columns: 1fr .9fr; min-height: 300px; }
+    .song-panel::before { content: ""; position: absolute; width: 350px; height: 350px; border: 1px solid rgba(173, 83, 80, .14); border-radius: 50%; right: 30%; top: -170px; box-shadow: 0 0 0 28px rgba(173,83,80,.035), 0 0 0 59px rgba(173,83,80,.03); }
+    .song-copy { position: relative; z-index: 1; padding: clamp(30px, 6vw, 65px); align-self: center; }
+    .song-copy h2 { font: 600 clamp(36px, 5vw, 58px)/1.08 var(--serif); letter-spacing: -.04em; margin: 13px 0 12px; }
+    .song-copy h2 em { color: var(--rose-dark); }
+    .song-copy p { max-width: 420px; color: #765d59; font-size: 13px; margin-bottom: 22px; }
+    .song-byline { font-size: 10px !important; color: #966d66 !important; margin-top: 15px !important; }
+    .song-frame { margin: 25px; align-self: stretch; min-height: 240px; border-radius: 17px; border: 1px solid rgba(255,255,255,.65); background: rgba(255,255,255,.3); display: grid; place-items: center; position: relative; z-index: 1; overflow: hidden; }
+    .song-frame.is-playing { background: #140c14; }
+    .song-placeholder { text-align: center; padding: 20px; color: #a66b65; }
+    .record-icon { width: 80px; height: 80px; margin: 0 auto 15px; border-radius: 50%; display: grid; place-items: center; color: #f8ded2; background: #4c3741; border: 8px solid #654b57; box-shadow: inset 0 0 0 3px #362731; font-size: 18px; }
+    .song-placeholder p { font: italic 16px var(--serif); margin: 0; }
+    .song-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+    .finale { padding: 0 0 95px; text-align: center; }
+    .finale-card { background: #e7f1ee; border-radius: 23px; padding: clamp(35px, 6vw, 66px) 25px; }
+    .finale h2 { font: 600 clamp(37px, 6vw, 66px)/1.07 var(--serif); letter-spacing: -.04em; margin: 15px auto 12px; }
+    .finale h2 em { color: var(--rose-dark); }
+    .finale p { color: #607774; font-size: 13px; margin-bottom: 0; }
+    footer { padding: 0 0 30px; text-align: center; color: #958783; font-size: 10px; }
+    .heart-pop { position: fixed; z-index: 20; pointer-events: none; animation: float-away 2.2s ease-out forwards; font-size: 22px; }
+    @keyframes float-away { from { opacity: 1; transform: translateY(0) rotate(-8deg) scale(.8); } to { opacity: 0; transform: translateY(-170px) rotate(25deg) scale(1.4); } }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    :focus-visible { outline: 3px solid #2a7984; outline-offset: 4px; }
+    @media (max-width: 820px) {
+      .hero { min-height: auto; grid-template-columns: 1fr .84fr; gap: 24px; padding-top: 30px; padding-bottom: 65px; }
+      .hero-photo-wrap img { height: 400px; }
+      .hero h1 { font-size: clamp(54px, 10vw, 82px); }
+      .countdown-card { grid-template-columns: 1fr; gap: 18px; }
+      .timer { justify-content: flex-start; }
+      .game-grid { grid-template-columns: 1fr; }
+      .date-display { min-height: 100px; }
+    }
+    @media (max-width: 600px) {
+      .page-shell { width: min(100% - 34px, 480px); }
+      .topbar { min-height: 69px; }
+      .topbar { gap: 8px; }
+      .nav-links { gap: 6px; font-size: 10px; }
+      .nav-links a:first-child, .nav-links a:nth-child(2) { display: none; }
+      .nav-pill { padding: 7px 8px; }
+      .music-nav-btn { padding: 7px 8px; font-size: 10px; }
+      .hero { display: flex; flex-direction: column; align-items: stretch; gap: 24px; padding: 32px 0 48px; }
+      .hero h1 { font-size: clamp(62px, 16vw, 83px); margin-top: 17px; }
+      .hero-lede { font-size: 14px; margin-bottom: 21px; }
+      .micro-note { margin-top: 15px; }
+      .hero-art { width: 88%; max-width: 380px; margin: 4px auto 0; }
+      .hero-photo-wrap img { height: 380px; }
+      .sticker-heart { width: 57px; height: 57px; font-size: 26px; }
+      .tiny-label { right: -5%; bottom: 15%; }
+      .countdown-card { padding: 23px; }
+      .countdown-copy h2 { font-size: 19px; }
+      .section { padding: 78px 0; }
+      .section-heading { display: block; margin-bottom: 28px; }
+      .section-heading p { margin-top: 15px; }
+      .note-layout { grid-template-columns: 1fr; }
+      .quote-card { min-height: 190px; padding: 27px; }
+      .quote-text { font-size: 20px; }
+      .photo-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 190px 140px 140px; gap: 12px; padding: 3px; }
+      .memory-photo:first-child { grid-row: span 2; }
+      .memory-photo:last-child { grid-column: span 2; width: 72%; justify-self: center; }
+      .memory-photo { border-width: 5px; }
+      .game-card { padding: 22px 18px; }
+      .memory-board { grid-template-columns: repeat(4, 1fr); }
+      .memory-tile { aspect-ratio: 1.15; }
+      .adventure-section { padding: 70px 0; }
+      .adventure-head { display: block; }
+      .adventure-head p { margin-top: 14px; }
+      #loveTrailCanvas { min-height: 230px; aspect-ratio: auto; }
+      .trail-hud { top: 9px; left: 9px; right: 9px; }
+      .trail-chip { padding: 7px 9px; font-size: 9px; }
+      .trail-controls { align-items: start; }
+      .trail-hint { max-width: 190px; line-height: 1.5; }
+      .trail-arrow { width: 40px; height: 38px; }
+      .song-section { padding-bottom: 78px; }
+      .song-panel { grid-template-columns: 1fr; }
+      .song-copy { padding: 34px 25px 21px; }
+      .song-frame { margin: 0 18px 18px; min-height: 205px; }
+      .finale { padding-bottom: 65px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar page-shell">
+    <a class="brand" href="#home" aria-label="For Diya, back to the top"><span class="brand-mark">✿</span><span>for Diya, always</span></a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#note">A little note</a>
+      <a href="#memories">Our moments</a>
+      <button class="music-nav-btn" id="musicNavButton" type="button">♫ Alfaaz</button>
+      <a class="nav-pill" href="#games">Play a game ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero page-shell" id="home">
+      <div class="hero-copy">
+        <span class="eyebrow">A whole little world for you</span>
+        <h1>Happy<br>birthday,<br><span>Diya!</span></h1>
+        <p class="hero-lede">For the girl who makes the ordinary feel like our favorite story. I hope today brings you all the laughter, love, and little surprises you deserve.</p>
+        <div class="button-row">
+          <button class="btn btn-primary" id="surpriseButton">Open your surprise <span aria-hidden="true">✦</span></button>
+          <a class="btn btn-quiet" href="#games">Come play with me <span aria-hidden="true">♡</span></a>
+        </div>
+        <p class="micro-note">Made with all my love · 30 December 2026</p>
+        <span class="hero-doodle one" aria-hidden="true">✳</span>
+      </div>
+      <div class="hero-art" aria-label="A favorite photo of us">
+        <div class="hero-blob"></div>
+        <div class="hero-photo-wrap">
+          <img src="assets/fair-night.jpg" alt="Us smiling together at the fair" fetchpriority="high">
+          <span class="photo-caption">one of my favorite us-es</span>
+        </div>
+        <span class="float-sticker sticker-heart" aria-hidden="true">♥</span>
+        <span class="float-sticker sticker-spark" aria-hidden="true">✦</span>
+        <span class="tiny-label">my favorite person ☺</span>
+        <span class="hero-doodle two" aria-hidden="true">✧</span>
+      </div>
+    </section>
+
+    <section class="countdown-band page-shell" aria-label="Birthday countdown">
+      <div class="countdown-card">
+        <div class="countdown-copy">
+          <span class="eyebrow">The big day is almost here</span>
+          <h2 id="countdown-title">Counting down to your day…</h2>
+        </div>
+        <div class="timer" id="timer" aria-live="polite">
+          <div class="time-unit"><span class="time-number" id="days">00</span><span class="time-label">days</span></div><span class="time-colon">:</span>
+          <div class="time-unit"><span class="time-number" id="hours">00</span><span class="time-label">hours</span></div><span class="time-colon">:</span>
+          <div class="time-unit"><span class="time-number" id="minutes">00</span><span class="time-label">minutes</span></div><span class="time-colon">:</span>
+          <div class="time-unit"><span class="time-number" id="seconds">00</span><span class="time-label">seconds</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section page-shell" id="note">
+      <div class="section-heading reveal">
+        <div><span class="eyebrow">A few words from my heart</span><h2>My favorite <em>human.</em></h2></div>
+        <p>Some things deserve to be said more than once. Especially when they’re about you.</p>
+      </div>
+      <div class="note-layout reveal">
+        <article class="quote-card" aria-live="polite">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <p class="quote-text" id="quoteText">The nicest part of ordinary days is getting to share them with you.</p>
+          <div class="quote-by">A tiny truth about us</div>
+          <button class="text-button" id="quoteButton">Give me another little thought ↗</button>
+        </article>
+        <article class="letter-card">
+          <span class="eyebrow">Birthday letter · just for you</span>
+          <h3>To my lovely Diya,</h3>
+          <p>Happy birthday, jaan. I hope this new year of your life is gentle with you and full of things that make your eyes light up. Thank you for being my safe place, my favorite laugh, and the person I want beside me for every little adventure.</p>
+          <div class="letter-more" id="letterMore">
+            <p>I’m so lucky to do life with you: the big celebrations, the silly photos, the quiet walks, and even the days when we don’t have a plan. I’ll keep cheering for every dream you have, bringing you snacks, and finding new reasons to fall for you.</p>
+            <p class="signature">Today and all the days after,<br>yours ♡</p>
+          </div>
+          <button class="text-button" id="letterButton" aria-expanded="false" aria-controls="letterMore">Psst… there’s a little more ↗</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="memories section" id="memories">
+      <div class="page-shell">
+        <div class="section-heading reveal">
+          <div><span class="eyebrow">Little snapshots, big feelings</span><h2>Us, in the <em>in-between.</em></h2></div>
+          <p>The best memories don’t need a grand plan. They just need you in them.</p>
+        </div>
+        <div class="photo-grid reveal">
+          <figure class="memory-photo"><img src="assets/temple-lights.jpg" alt="Looking at each other in the warm temple lights" loading="lazy"><figcaption>caught looking ♡</figcaption></figure>
+          <figure class="memory-photo"><img src="assets/little-walk.jpg" alt="Our hands together on a little walk" loading="lazy"><figcaption>my hand, always</figcaption></figure>
+          <figure class="memory-photo"><img src="assets/side-by-side.jpg" alt="Standing side by side together" loading="lazy"><figcaption>wherever we go</figcaption></figure>
+          <figure class="memory-photo"><img src="assets/fair-night.jpg" alt="One more favorite picture from the fair" loading="lazy"><figcaption>one for the album</figcaption></figure>
+        </div>
+        <div class="memory-footer">A scrapbook of my favorite person and me&nbsp; ✿</div>
+      </div>
+    </section>
+
+    <section class="section games-section page-shell" id="games">
+      <div class="section-heading reveal">
+        <div><span class="eyebrow">Birthday party, just us two</span><h2>Ready, set, <em>play.</em></h2></div>
+        <p>Zero high scores required. Being cute together is the whole point.</p>
+      </div>
+      <div class="game-grid reveal">
+        <article class="game-card">
+          <div class="game-title-row"><div><span class="game-kicker">Game 01 · tiny brain workout</span><h3>Match our little things</h3></div><span class="score-chip" id="movesChip">0 moves</span></div>
+          <p class="game-desc">Find all six matching pairs. A very serious test of birthday-girl luck.</p>
+          <div class="memory-board" id="memoryBoard" aria-label="Memory matching game"></div>
+          <p class="game-status" id="memoryStatus" aria-live="polite">Pick two cards to find a match ✨</p>
+          <div class="shuffle-row"><button class="small-action" id="resetMemory">Shuffle the cards ↻</button></div>
+        </article>
+        <article class="game-card date-card">
+          <div><span class="game-kicker">Game 02 · a very important decision</span><h3>Pick our next date</h3><p class="game-desc">I’m saying yes to all of these, by the way.</p></div>
+          <div class="date-display" aria-live="polite"><span id="dateIdea">A surprise little adventure ✦</span></div>
+          <button class="btn" id="dateButton">Spin for an idea <span aria-hidden="true">↻</span></button>
+        </article>
+      </div>
+      <article class="game-card quiz-card reveal">
+        <div class="game-title-row"><div><span class="game-kicker">Game 03 · no wrong answers</span><h3>Who’s more likely to…</h3></div><span class="score-chip">team us ♡</span></div>
+        <p class="game-desc">Pritam picks first. Then pass the phone to Diya and see if your answers match.</p>
+        <p class="quiz-question" id="quizQuestion">Keep the other one’s favorite snack stocked?</p>
+        <p class="quiz-turn" id="quizTurn" aria-live="polite">Pritam, you’re up first ☺</p>
+        <div class="quiz-answers"><button class="answer-btn" data-answer="Diya">Diya ☺</button><button class="answer-btn" data-answer="Pritam">Pritam ☺</button><button class="answer-btn" data-answer="both">Both of us ♡</button></div>
+        <p class="quiz-response" id="quizResponse" aria-live="polite">Pick the answer that feels most like you two.</p>
+        <button class="small-action quiz-next" id="nextQuiz" type="button" hidden>Next question ↗</button>
+      </article>
+    </section>
+
+    <section class="adventure-section" id="adventure">
+      <div class="page-shell">
+        <div class="adventure-shell reveal">
+          <div class="adventure-head">
+            <div><span class="eyebrow">Game 04 · a tiny 3D love story</span><h2>Take the <em>scenic route.</em></h2></div>
+            <p>Walk the little garden trail together, dodge the puddles, and collect eight golden hearts to reach your birthday picnic.</p>
+          </div>
+          <div class="adventure-stage">
+            <canvas id="loveTrailCanvas" width="900" height="500" aria-label="A 3D perspective couple adventure game. Move left and right to collect hearts and dodge puddles."></canvas>
+            <div class="trail-hud"><span class="trail-chip" id="trailHeartCount">♡ Hearts: 0 / 8</span><span class="trail-chip" id="trailStatus">Ready for a little adventure?</span></div>
+            <div class="trail-overlay" id="trailOverlay">
+              <div class="trail-intro"><span class="trail-kicker">Pritam + Diya · side by side</span><h3 id="trailOverlayTitle">The little love trail</h3><p id="trailOverlayText">Find eight floating hearts on your walk to the birthday picnic. Use ← → or the arrows below to guide you both.</p><button class="btn" id="startTrailButton" type="button">Start our adventure ✦</button></div>
+            </div>
+          </div>
+          <div class="trail-controls"><span class="trail-hint">Desktop: ← / → or A / D &nbsp;·&nbsp; Phone: tap the arrows</span><div class="trail-arrows"><button class="trail-arrow" id="trailLeft" type="button" aria-label="Move the couple left">←</button><button class="trail-arrow" id="trailRight" type="button" aria-label="Move the couple right">→</button></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="song-section page-shell" id="song">
+      <div class="song-panel reveal">
+        <div class="song-copy">
+          <span class="eyebrow">Press play, think of us</span>
+          <h2>Our little<br><em>soundtrack.</em></h2>
+          <p>Because some feelings need their own song. Your birthday backtrack is ready the moment this page opens.</p>
+          <button class="btn btn-primary" id="playSong" type="button">Play Alfaaz <span aria-hidden="true">♫</span></button>
+          <p class="song-byline" id="musicHint" aria-live="polite">Trying to start the backtrack… If your browser blocks autoplay, tap the button above or ♫ Alfaaz in the header.</p>
+          <p class="song-byline">“Alfaaz” · Hamza Malik × Zain Zohaib</p>
+        </div>
+        <div class="song-frame" id="songFrame" aria-label="Alfaaz background audio status">
+          <div class="song-placeholder"><div class="record-icon" aria-hidden="true">♫</div><p id="trackState">Your song is ready to play.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="finale page-shell">
+      <div class="finale-card reveal">
+        <span class="eyebrow">One last thing (for now)</span>
+        <h2>May your year be as <em>lovely</em><br>as you make mine.</h2>
+        <p>Happy birthday, Diya. I love you more than all the words on this page. ♡</p>
+      </div>
+    </section>
+  </main>
+  <footer>Handmade with love for Diya · 30.12.2026 ✿</footer>
+  <audio id="backgroundTrack" src="assets/alfaaz.mp3" preload="auto" loop></audio>
+
+  <script>
+    const birthday = new Date("2026-12-30T00:00:00+05:30").getTime();
+    function updateCountdown() {
+      const remaining = birthday - Date.now();
+      if (remaining <= 0) {
+        document.getElementById("countdown-title").textContent = "It’s Diya day! Let the celebrating begin 🥳";
+        document.getElementById("timer").innerHTML = '<span style="font-weight:700;font-size:18px">The world got luckier today ✨</span>';
+        return;
+      }
+      const values = {
+        days: Math.floor(remaining / 86400000),
+        hours: Math.floor((remaining % 86400000) / 3600000),
+        minutes: Math.floor((remaining % 3600000) / 60000),
+        seconds: Math.floor((remaining % 60000) / 1000)
+      };
+      for (const [id, value] of Object.entries(values)) document.getElementById(id).textContent = String(value).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const quotes = [
+      "The nicest part of ordinary days is getting to share them with you.",
+      "You make every little detour feel like the scenic route.",
+      "My favorite place is wherever your hand finds mine.",
+      "More laughter, more tiny adventures, more us. That’s my wish.",
+      "Even my best days get better when I get to tell you about them."
+    ];
+    let quoteIndex = 0;
+    document.getElementById("quoteButton").addEventListener("click", () => {
+      quoteIndex = (quoteIndex + 1) % quotes.length;
+      document.getElementById("quoteText").textContent = quotes[quoteIndex];
+    });
+
+    const letterButton = document.getElementById("letterButton");
+    letterButton.addEventListener("click", () => {
+      const more = document.getElementById("letterMore");
+      const open = more.classList.toggle("open");
+      letterButton.setAttribute("aria-expanded", String(open));
+      letterButton.textContent = open ? "Fold the note back up ↗" : "Psst… there’s a little more ↗";
+    });
+
+    function makeHearts(x, y) {
+      const hearts = ["♥", "♡", "✦", "✿", "♥", "✧"];
+      for (let i = 0; i < 18; i++) {
+        const bit = document.createElement("span");
+        bit.className = "heart-pop";
+        bit.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        bit.style.left = `${x + (Math.random() - .5) * 180}px`;
+        bit.style.top = `${y + (Math.random() - .5) * 35}px`;
+        bit.style.color = ["#e96172", "#e3ac37", "#72aeb2", "#bd4359"][Math.floor(Math.random() * 4)];
+        bit.style.animationDelay = `${Math.random() * .45}s`;
+        document.body.append(bit);
+        setTimeout(() => bit.remove(), 2800);
+      }
+    }
+    document.getElementById("surpriseButton").addEventListener("click", event => {
+      makeHearts(event.clientX, event.clientY);
+      document.getElementById("letterMore").classList.add("open");
+      letterButton.setAttribute("aria-expanded", "true");
+      letterButton.textContent = "Fold the note back up ↗";
+      document.getElementById("note").scrollIntoView({ behavior: "smooth" });
+    });
+
+    const symbols = ["♡", "✦", "☕", "✿", "☾", "📷"];
+    let deck = [];
+    let chosen = [];
+    let matched = 0;
+    let moves = 0;
+    let locked = false;
+    function setupMemory() {
+      deck = [...symbols, ...symbols].map((symbol, index) => ({ symbol, id: `${symbol}-${index}` })).sort(() => Math.random() - .5);
+      chosen = [];
+      matched = 0;
+      moves = 0;
+      locked = false;
+      document.getElementById("movesChip").textContent = "0 moves";
+      document.getElementById("memoryStatus").textContent = "Pick two cards to find a match ✨";
+      const board = document.getElementById("memoryBoard");
+      board.replaceChildren();
+      deck.forEach((card, index) => {
+        const tile = document.createElement("button");
+        tile.className = "memory-tile";
+        tile.type = "button";
+        tile.textContent = "?";
+        tile.setAttribute("aria-label", `Hidden card ${index + 1}`);
+        tile.addEventListener("click", () => flipTile(tile, card, index));
+        board.append(tile);
+      });
+    }
+    function flipTile(tile, card, index) {
+      if (locked || tile.classList.contains("revealed") || tile.classList.contains("matched")) return;
+      tile.textContent = card.symbol;
+      tile.classList.add("revealed");
+      tile.setAttribute("aria-label", `Card ${index + 1}: ${card.symbol}`);
+      chosen.push({ tile, card });
+      if (chosen.length < 2) return;
+      moves++;
+      document.getElementById("movesChip").textContent = `${moves} ${moves === 1 ? "move" : "moves"}`;
+      const [first, second] = chosen;
+      if (first.card.symbol === second.card.symbol) {
+        first.tile.classList.replace("revealed", "matched");
+        second.tile.classList.replace("revealed", "matched");
+        matched++;
+        const tileBox = first.tile.getBoundingClientRect();
+        makeHearts(tileBox.left + tileBox.width / 2, tileBox.top);
+        chosen = [];
+        if (matched === symbols.length) document.getElementById("memoryStatus").textContent = `You found them all in ${moves} moves! Birthday-girl magic ✨`;
+        else document.getElementById("memoryStatus").textContent = "A match! You two are very in sync ♡";
+      } else {
+        locked = true;
+        document.getElementById("memoryStatus").textContent = "Not a pair… try again, cutie ☺";
+        setTimeout(() => {
+          first.tile.textContent = "?";
+          second.tile.textContent = "?";
+          first.tile.classList.remove("revealed");
+          second.tile.classList.remove("revealed");
+          first.tile.setAttribute("aria-label", "Hidden card");
+          second.tile.setAttribute("aria-label", "Hidden card");
+          chosen = [];
+          locked = false;
+        }, 750);
+      }
+    }
+    setupMemory();
+    document.getElementById("resetMemory").addEventListener("click", setupMemory);
+
+    const dateIdeas = [
+      "A sunset walk + your favorite chai ☕", "Street food crawl. You pick the first stop 🌮", "A cozy movie night, blanket fort included 🎬", "Dress up a little and go somewhere new ✨", "A tiny picnic with a playlist made for you 🧺", "Let’s take silly photobooth pictures 📸", "Dessert first. No further explanation 🍰", "A no-plans day where we just wander 🌼"
+    ];
+    document.getElementById("dateButton").addEventListener("click", () => {
+      const display = document.getElementById("dateIdea");
+      const current = display.textContent;
+      let next = current;
+      while (next === current) next = dateIdeas[Math.floor(Math.random() * dateIdeas.length)];
+      display.animate([{ opacity: 0, transform: "translateY(5px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 350, easing: "ease-out" });
+      display.textContent = next;
+    });
+
+    const questions = [
+      "Keep the other one’s favorite snack stocked?", "Spot the other one across a crowded room?", "Turn a quick errand into a whole outing?", "Send the first ‘home safe?’ text?", "Make the other one laugh when they’re trying to be serious?"
+    ];
+    let questionIndex = 0;
+    let quizFirstPick = null;
+    let quizSecondPick = null;
+    const quizTurn = document.getElementById("quizTurn");
+    const quizResponse = document.getElementById("quizResponse");
+    const nextQuiz = document.getElementById("nextQuiz");
+    const answerLabel = value => value === "both" ? "Both of us" : value;
+    document.querySelectorAll(".answer-btn").forEach(button => button.addEventListener("click", () => {
+      if (quizSecondPick !== null) return;
+      const picked = button.dataset.answer;
+      button.classList.add("chosen");
+      if (quizFirstPick === null) {
+        quizFirstPick = picked;
+        quizTurn.textContent = "Pass the phone to Diya — what’s your answer? ♡";
+        quizResponse.textContent = `Pritam picked “${answerLabel(picked)}”. Your turn, Diya!`;
+        return;
+      }
+      quizSecondPick = picked;
+      const matchedAnswers = quizFirstPick === quizSecondPick;
+      quizTurn.textContent = matchedAnswers ? "Same answer! You two are in sync ✨" : "Different answers, same adorable team ♡";
+      quizResponse.textContent = matchedAnswers
+        ? `Match! You both picked “${answerLabel(picked)}”. You know each other by heart.`
+        : `Pritam picked “${answerLabel(quizFirstPick)}”; Diya picked “${answerLabel(quizSecondPick)}”. No wrong answers in team us ☺`;
+      document.querySelectorAll(".answer-btn").forEach(answer => { answer.disabled = true; });
+      nextQuiz.hidden = false;
+      quizResponse.animate([{ transform: "scale(.96)", opacity: .55 }, { transform: "scale(1)", opacity: 1 }], { duration: 260, easing: "ease-out" });
+      const box = button.getBoundingClientRect();
+      makeHearts(box.left + box.width / 2, box.top);
+    }));
+    nextQuiz.addEventListener("click", () => {
+      questionIndex = (questionIndex + 1) % questions.length;
+      quizFirstPick = null; quizSecondPick = null;
+      document.getElementById("quizQuestion").textContent = questions[questionIndex];
+      document.querySelectorAll(".answer-btn").forEach(answer => { answer.disabled = false; answer.classList.remove("chosen"); });
+      quizTurn.textContent = "Pritam, you’re up first ☺";
+      quizResponse.textContent = "Pick the answer that feels most like you two.";
+      nextQuiz.hidden = true;
+    });
+
+    const trailCanvas = document.getElementById("loveTrailCanvas");
+    const trailCtx = trailCanvas.getContext("2d");
+    const trailState = { running: false, lane: 0, hearts: 0, objects: [], scroll: 0, spawn: 650, lastFrame: performance.now() };
+    const trailOverlay = document.getElementById("trailOverlay");
+    const trailHeartCount = document.getElementById("trailHeartCount");
+    const trailStatus = document.getElementById("trailStatus");
+    const trailLanes = [-1, 0, 1];
+    const trailCenter = 450;
+    function trailRoadHalf(z) { return 18 + 302 * z; }
+    function trailLaneX(lane, z) { return trailCenter + lane * trailRoadHalf(z) * .56; }
+    function drawTrailTree(ctx, x, y, scale, flip) {
+      ctx.save(); ctx.translate(x, y); ctx.scale(flip, 1);
+      ctx.fillStyle = "rgba(32,74,54,.17)"; ctx.beginPath(); ctx.ellipse(0, 3 * scale, 25 * scale, 7 * scale, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#805b45"; ctx.fillRect(-3 * scale, -30 * scale, 6 * scale, 32 * scale);
+      ctx.fillStyle = "#41845d"; ctx.beginPath(); ctx.arc(0, -38 * scale, 18 * scale, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#5a9b66"; ctx.beginPath(); ctx.arc(-8 * scale, -47 * scale, 12 * scale, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#76b276"; ctx.beginPath(); ctx.arc(8 * scale, -44 * scale, 11 * scale, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+    function drawTrailHeart(ctx, x, y, size) {
+      ctx.save(); ctx.translate(x, y); ctx.scale(size / 18, size / 18);
+      ctx.shadowColor = "rgba(255,204,84,.55)"; ctx.shadowBlur = 12;
+      ctx.fillStyle = "#ffd35f"; ctx.beginPath(); ctx.moveTo(0, 16); ctx.bezierCurveTo(-3, 12, -18, 3, -16, -5); ctx.bezierCurveTo(-14, -14, -3, -14, 0, -7); ctx.bezierCurveTo(4, -15, 15, -13, 17, -5); ctx.bezierCurveTo(19, 3, 4, 13, 0, 16); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,.75)"; ctx.beginPath(); ctx.arc(-7, -5, 2.3, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+    function drawTrailCouple(ctx, x, y, now) {
+      const bob = Math.sin(now / 120) * 2;
+      ctx.save(); ctx.translate(x, y + bob);
+      ctx.fillStyle = "rgba(34,54,48,.23)"; ctx.beginPath(); ctx.ellipse(0, 6, 48, 11, 0, 0, Math.PI * 2); ctx.fill();
+      // Their linked hands
+      ctx.strokeStyle = "#edbd95"; ctx.lineWidth = 7; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(-11, -31); ctx.lineTo(11, -31); ctx.stroke();
+      // Pritam
+      ctx.fillStyle = "#e9ad83"; ctx.beginPath(); ctx.arc(-19, -51, 11, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#29252b"; ctx.beginPath(); ctx.arc(-19, -55, 11, Math.PI, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#397789"; ctx.beginPath(); ctx.roundRect(-31, -40, 24, 30, 8); ctx.fill();
+      ctx.strokeStyle = "#2c5963"; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-25, -13); ctx.lineTo(-27, 1); ctx.moveTo(-13, -13); ctx.lineTo(-10, 1); ctx.stroke();
+      // Diya
+      ctx.fillStyle = "#f0bd99"; ctx.beginPath(); ctx.arc(20, -51, 11, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#241e24"; ctx.beginPath(); ctx.arc(20, -55, 12, Math.PI, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#241e24"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(29, -48); ctx.lineTo(31, -29); ctx.stroke();
+      ctx.fillStyle = "#e76c83"; ctx.beginPath(); ctx.roundRect(8, -40, 24, 30, 8); ctx.fill();
+      ctx.strokeStyle = "#694968"; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(14, -13); ctx.lineTo(12, 1); ctx.moveTo(26, -13); ctx.lineTo(29, 1); ctx.stroke();
+      ctx.restore();
+    }
+    function drawTrailScene(now) {
+      const ctx = trailCtx; const W = trailCanvas.width; const H = trailCanvas.height;
+      const dt = Math.min(2.5, Math.max(.25, (now - trailState.lastFrame) / 16.667));
+      trailState.lastFrame = now;
+      if (trailState.running) updateTrail(dt);
+      const sky = ctx.createLinearGradient(0, 0, 0, 190); sky.addColorStop(0, "#86c8dc"); sky.addColorStop(1, "#d9f1dc");
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+      const glow = ctx.createRadialGradient(700, 82, 4, 700, 82, 70); glow.addColorStop(0, "rgba(255,247,190,.9)"); glow.addColorStop(1, "rgba(255,247,190,0)"); ctx.fillStyle = glow; ctx.fillRect(610, 0, 180, 170);
+      ctx.fillStyle = "#ffdd87"; ctx.beginPath(); ctx.arc(700, 80, 30, 0, Math.PI * 2); ctx.fill();
+      // Distant layered hills create the first depth planes.
+      ctx.fillStyle = "#81b99a"; ctx.beginPath(); ctx.moveTo(0, 139); ctx.quadraticCurveTo(140, 93, 270, 140); ctx.quadraticCurveTo(420, 92, 565, 139); ctx.quadraticCurveTo(745, 83, 900, 142); ctx.lineTo(900, 212); ctx.lineTo(0, 212); ctx.fill();
+      ctx.fillStyle = "#65a77c"; ctx.beginPath(); ctx.moveTo(0, 171); ctx.quadraticCurveTo(180, 125, 330, 174); ctx.quadraticCurveTo(490, 125, 640, 170); ctx.quadraticCurveTo(800, 125, 900, 169); ctx.lineTo(900, 240); ctx.lineTo(0, 240); ctx.fill();
+      const ground = ctx.createLinearGradient(0, 170, 0, H); ground.addColorStop(0, "#83bd77"); ground.addColorStop(1, "#43875a"); ctx.fillStyle = ground; ctx.fillRect(0, 170, W, H - 170);
+      // The trees scale up as they approach the camera.
+      for (let i = 0; i < 10; i++) {
+        const z = (i / 10 + trailState.scroll) % 1; const y = 144 + z * 350; const scale = .22 + z * .78; const side = trailRoadHalf(z) + 23 * scale;
+        drawTrailTree(ctx, trailCenter - side, y, scale, 1); drawTrailTree(ctx, trailCenter + side, y, scale, -1);
+        if (i % 2 === 0) {
+          ctx.fillStyle = "#ffe7a0"; ctx.beginPath(); ctx.arc(trailCenter - side - 23 * scale, y + 10 * scale, 3 * scale, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#f4a4a2"; ctx.beginPath(); ctx.arc(trailCenter + side + 18 * scale, y + 4 * scale, 3 * scale, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      // Perspective path and painted edges.
+      ctx.beginPath(); ctx.moveTo(432, 130); ctx.lineTo(468, 130); ctx.lineTo(785, 500); ctx.lineTo(115, 500); ctx.closePath();
+      const road = ctx.createLinearGradient(0, 130, 0, 500); road.addColorStop(0, "#bfa991"); road.addColorStop(1, "#e6c9a4"); ctx.fillStyle = road; ctx.fill();
+      ctx.strokeStyle = "#fff0c4"; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(432, 130); ctx.lineTo(115, 500); ctx.moveTo(468, 130); ctx.lineTo(785, 500); ctx.stroke();
+      ctx.strokeStyle = "rgba(255,255,255,.4)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(445, 130); ctx.lineTo(335, 500); ctx.moveTo(455, 130); ctx.lineTo(565, 500); ctx.stroke();
+      for (let i = 0; i < 9; i++) {
+        const z = (i / 9 + trailState.scroll * 1.8) % 1; const y = 143 + z * 345; const height = 2 + z * 9; const width = 2 + z * 5;
+        ctx.fillStyle = "rgba(255,250,220,.85)"; ctx.fillRect(450 - width / 2, y, width, height);
+      }
+      // Collectibles and puddles live on the same vanishing-point lanes.
+      for (let i = trailState.objects.length - 1; i >= 0; i--) {
+        const item = trailState.objects[i]; const z = item.z; const x = trailLaneX(item.lane, z); const y = 136 + z * 330;
+        if (item.kind === "heart") drawTrailHeart(ctx, x, y, 9 + z * 22);
+        else {
+          ctx.fillStyle = "rgba(38,90,106,.72)"; ctx.beginPath(); ctx.ellipse(x, y, 7 + z * 20, 3 + z * 8, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "rgba(255,255,255,.7)"; ctx.beginPath(); ctx.ellipse(x - z * 5, y - z * 2, 2 + z * 5, 1.5 + z * 2, -.2, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      drawTrailCouple(ctx, trailLaneX(trailState.lane, .92), 438, now);
+      requestAnimationFrame(drawTrailScene);
+    }
+    function updateTrail(dt) {
+      trailState.scroll = (trailState.scroll + .005 * dt) % 1;
+      trailState.spawn -= dt * 16.667;
+      if (trailState.spawn <= 0) {
+        trailState.objects.push({ lane: trailLanes[Math.floor(Math.random() * trailLanes.length)], z: 0, kind: Math.random() < .22 ? "puddle" : "heart" });
+        trailState.spawn = 720 + Math.random() * 370;
+      }
+      for (let i = trailState.objects.length - 1; i >= 0; i--) {
+        const item = trailState.objects[i]; item.z += .0062 * dt;
+        if (item.z >= .91) {
+          if (item.lane === trailState.lane) {
+            if (item.kind === "heart") {
+              trailState.hearts++;
+              trailHeartCount.textContent = `♡ Hearts: ${trailState.hearts} / 8`;
+              trailStatus.textContent = trailState.hearts === 8 ? "Picnic unlocked! 💛" : "Heart collected! Keep going ✨";
+              const rect = trailCanvas.getBoundingClientRect();
+              makeHearts(rect.left + rect.width * .5, rect.top + rect.height * .55);
+              if (trailState.hearts >= 8) finishTrail();
+            } else trailStatus.textContent = "Splash! A puddle. You both giggle ☂";
+          }
+          trailState.objects.splice(i, 1);
+        } else if (item.z > 1) trailState.objects.splice(i, 1);
+      }
+    }
+    function finishTrail() {
+      trailState.running = false;
+      document.getElementById("trailOverlayTitle").textContent = "Birthday picnic unlocked!";
+      document.getElementById("trailOverlayText").textContent = "Eight golden hearts, one lovely walk, and your favorite person right beside you. Happy birthday, Diya!";
+      document.getElementById("startTrailButton").textContent = "Take the trail again ↻";
+      trailOverlay.classList.remove("hidden");
+    }
+    function startTrail() {
+      trailState.running = true; trailState.lane = 0; trailState.hearts = 0; trailState.objects = []; trailState.spawn = 350; trailState.lastFrame = performance.now();
+      trailHeartCount.textContent = "♡ Hearts: 0 / 8"; trailStatus.textContent = "Collect hearts and dodge puddles!";
+      document.getElementById("trailOverlayTitle").textContent = "The little love trail";
+      document.getElementById("trailOverlayText").textContent = "Find eight floating hearts on your walk to the birthday picnic. Use ← → or the arrows below to guide you both.";
+      document.getElementById("startTrailButton").textContent = "Start our adventure ✦";
+      trailOverlay.classList.add("hidden");
+    }
+    function moveTrail(direction) {
+      if (!trailState.running) return;
+      trailState.lane = Math.max(-1, Math.min(1, trailState.lane + direction));
+    }
+    document.getElementById("startTrailButton").addEventListener("click", startTrail);
+    document.getElementById("trailLeft").addEventListener("click", () => moveTrail(-1));
+    document.getElementById("trailRight").addEventListener("click", () => moveTrail(1));
+    document.addEventListener("keydown", event => {
+      if (!trailState.running) return;
+      if (["ArrowLeft", "a", "A"].includes(event.key)) { event.preventDefault(); moveTrail(-1); }
+      if (["ArrowRight", "d", "D"].includes(event.key)) { event.preventDefault(); moveTrail(1); }
+    });
+    requestAnimationFrame(drawTrailScene);
+
+    const backgroundTrack = document.getElementById("backgroundTrack");
+    const musicHint = document.getElementById("musicHint");
+    const trackState = document.getElementById("trackState");
+    function syncMusicControls() {
+      const playing = !backgroundTrack.paused && !backgroundTrack.ended;
+      document.getElementById("playSong").innerHTML = playing ? 'Pause Alfaaz <span aria-hidden="true">Ⅱ</span>' : 'Play Alfaaz <span aria-hidden="true">♫</span>';
+      document.getElementById("musicNavButton").textContent = playing ? "Ⅱ Pause" : "♫ Alfaaz";
+      trackState.textContent = playing ? "Now playing for your birthday ♡" : "Your song is ready to play.";
+      document.getElementById("songFrame").classList.toggle("is-playing", playing);
+    }
+    async function playBackgroundTrack() {
+      try {
+        await backgroundTrack.play();
+        musicHint.textContent = "Now playing in the background ♡";
+      } catch (error) {
+        musicHint.textContent = "Your browser paused autoplay. Tap Play Alfaaz or ♫ Alfaaz above to start the backtrack.";
+      }
+      syncMusicControls();
+    }
+    function toggleBackgroundTrack() {
+      if (backgroundTrack.paused || backgroundTrack.ended) playBackgroundTrack();
+      else { backgroundTrack.pause(); musicHint.textContent = "Backtrack paused. Tap Alfaaz whenever you want the music back ♡"; }
+    }
+    backgroundTrack.addEventListener("play", syncMusicControls);
+    backgroundTrack.addEventListener("pause", syncMusicControls);
+    document.getElementById("playSong").addEventListener("click", toggleBackgroundTrack);
+    document.getElementById("musicNavButton").addEventListener("click", () => {
+      toggleBackgroundTrack();
+      document.getElementById("song").scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    playBackgroundTrack();
+
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add("visible"); observer.unobserve(entry.target); }
+    }), { threshold: .12 });
+    document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+  </script>
+</body>
+</html>
+
